@@ -21,17 +21,23 @@ const WHATSAPP = "351925232484";
 const WHATSAPP_DISPLAY = "+351 925 232 484";
 const INSTAGRAM = "caiovalle.photo";
 
-const galleries = [
-  { name: "Paris Fall International Open", href: "https://galerias.thevallesfotografia.com/parisopen/" },
+const galleries: { name: string; href?: string; img?: string; latest?: boolean }[] = [
+  { name: "DUBLIN FALL INTERNATIONAL OPEN" },
+  { name: "Paris Fall International Open", href: "https://galerias.thevallesfotografia.com/parisopen/", img: "/paris-fall.jpg", latest: true },
   { name: "Nacional Open '26", href: "https://galerias.thevallesfotografia.com/nacionalopen26/", img: "/hero-poster-mobile.jpg" },
   { name: "Roma Open + European Nogi", href: "https://galerias.thevallesfotografia.com/romaopeneuropeannogi26/", img: "/hero-roma.jpg" },
-  { name: "Lisbon Open + European Kids Nogi", href: "https://galerias.thevallesfotografia.com/lisboninternationalopenibjjf26/" },
+  { name: "Lisbon Open + European Kids Nogi", href: "https://galerias.thevallesfotografia.com/lisboninternationalopenibjjf26/", img: "/lisbon-open.jpg" },
   { name: "AJP Loures", href: "https://galerias.thevallesfotografia.com/ajptour/", img: "/ajploures.jpg" },
   { name: "AJP Sines", href: "https://galerias.thevallesfotografia.com/ajpsines/", img: "/ajpsines-300.jpg" },
   { name: "ADCC Iberian Lisbon '26", href: "https://galerias.thevallesfotografia.com/adcciberianlisbonopen/", img: "/adcc-212.jpg" },
   { name: "Grandslam FPJJB '26", href: "https://galerias.thevallesfotografia.com/grandslam/", img: "/grandslam-65.jpg" },
 ];
 
+
+function Row({ href, children, ...rest }: { href?: string; children: React.ReactNode; onMouseEnter: () => void; className: string }) {
+  if (!href) return <div {...rest}>{children}</div>;
+  return <a href={href} target="_blank" rel="noopener noreferrer" {...rest}>{children}</a>;
+}
 
 function InstagramIcon({ size = 22 }: { size?: number }) {
   return (
@@ -279,31 +285,35 @@ export default function Home() {
 
           <ul className="border-t" style={{ borderColor: "var(--line)" }} onMouseLeave={() => setPreview(null)}>
             {galleries.map((g, i) => (
-              <li key={g.href} className="reveal border-b" style={{ borderColor: "var(--line)", transitionDelay: `${i * 60}ms` }}>
-                <a
+              <li key={g.name} className="reveal border-b" style={{ borderColor: "var(--line)", transitionDelay: `${i * 60}ms` }}>
+                <Row
                   href={g.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   onMouseEnter={() => setPreview(g.img ?? null)}
                   className="group grid grid-cols-[2.5rem_1fr_auto] sm:grid-cols-[5rem_1fr_auto] items-center gap-3 py-6 sm:py-8"
                 >
                   <span className="f-mono" style={{ color: "var(--muted)" }}>{String(i + 1).padStart(2, "0")}</span>
                   <span className="f-display text-[clamp(1.3rem,3.6vw,3.4rem)] transition-all duration-500 group-hover:translate-x-2">
                     {g.name}
-                    {i === 0 && (
+                    {g.latest && (
                       <span className="f-mono align-middle ml-3 hidden sm:inline-block px-2.5 py-1 rounded-full text-black" style={{ background: "var(--gold-grad)", fontSize: 10 }}>
                         {h.latest}
                       </span>
                     )}
                   </span>
-                  <span
-                    className="relative flex items-center justify-center w-10 h-10 sm:w-14 sm:h-14 rounded-full border transition-all duration-500 group-hover:border-transparent group-hover:text-black group-hover:rotate-45"
-                    style={{ borderColor: "var(--line-strong)" }}
-                  >
-                    <span className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" style={{ background: "var(--gold-grad)" }} />
-                    <ArrowUpRight className="relative w-4 h-4 sm:w-5 sm:h-5" />
-                  </span>
-                </a>
+                  {g.href ? (
+                    <span
+                      className="relative flex items-center justify-center w-10 h-10 sm:w-14 sm:h-14 rounded-full border transition-all duration-500 group-hover:border-transparent group-hover:text-black group-hover:rotate-45"
+                      style={{ borderColor: "var(--line-strong)" }}
+                    >
+                      <span className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" style={{ background: "var(--gold-grad)" }} />
+                      <ArrowUpRight className="relative w-4 h-4 sm:w-5 sm:h-5" />
+                    </span>
+                  ) : (
+                    <span className="f-mono px-3 py-1.5 rounded-full border text-[10px] sm:text-xs tracking-[0.12em] uppercase" style={{ borderColor: "var(--line-strong)", color: "var(--muted)" }}>
+                      {h.soon}
+                    </span>
+                  )}
+                </Row>
               </li>
             ))}
           </ul>

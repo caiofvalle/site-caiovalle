@@ -3,6 +3,7 @@ import type { Lang } from "./translations";
 type HomeCopy = {
   role: string;
   latest: string;
+  soon: string;
   viewPhotos: string;
   findPhotos: string;
   galleries: string;
@@ -19,6 +20,7 @@ export const home: Record<Lang, HomeCopy> = {
   en: {
     role: "Jiu-Jitsu photographer",
     latest: "Gallery available",
+    soon: "Coming soon",
     viewPhotos: "View photos",
     findPhotos: "Find your photos",
     galleries: "Galleries",
@@ -33,6 +35,7 @@ export const home: Record<Lang, HomeCopy> = {
   pt: {
     role: "Fotógrafo de Jiu-Jitsu",
     latest: "Galeria disponível",
+    soon: "Em breve",
     viewPhotos: "Ver fotos",
     findPhotos: "Encontra as tuas fotos",
     galleries: "Galerias",
@@ -47,6 +50,7 @@ export const home: Record<Lang, HomeCopy> = {
   fr: {
     role: "Photographe de Jiu-Jitsu",
     latest: "Galerie disponible",
+    soon: "Bientôt disponible",
     viewPhotos: "Voir les photos",
     findPhotos: "Trouve tes photos",
     galleries: "Galeries",
@@ -61,6 +65,7 @@ export const home: Record<Lang, HomeCopy> = {
   es: {
     role: "Fotógrafo de Jiu-Jitsu",
     latest: "Galería disponible",
+    soon: "Próximamente",
     viewPhotos: "Ver fotos",
     findPhotos: "Encuentra tus fotos",
     galleries: "Galerías",
