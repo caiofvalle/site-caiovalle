@@ -22,8 +22,8 @@ const WHATSAPP_DISPLAY = "+351 925 232 484";
 const INSTAGRAM = "caiovalle.photo";
 
 const galleries: { name: string; href?: string; img?: string; latest?: boolean }[] = [
-  { name: "DUBLIN FALL INTERNATIONAL OPEN" },
-  { name: "Paris Fall International Open", href: "https://galerias.thevallesfotografia.com/parisopen/", img: "/paris-fall.jpg", latest: true },
+  { name: "DUBLIN FALL INTERNATIONAL OPEN", href: "https://galerias.thevallesfotografia.com/dublinfallinternationalopen2026/", latest: true },
+  { name: "Paris Fall International Open", href: "https://galerias.thevallesfotografia.com/parisopen/", img: "/paris-fall.jpg" },
   { name: "Nacional Open '26", href: "https://galerias.thevallesfotografia.com/nacionalopen26/", img: "/hero-poster-mobile.jpg" },
   { name: "Roma Open + European Nogi", href: "https://galerias.thevallesfotografia.com/romaopeneuropeannogi26/", img: "/hero-roma.jpg" },
   { name: "Lisbon Open + European Kids Nogi", href: "https://galerias.thevallesfotografia.com/lisboninternationalopenibjjf26/", img: "/lisbon-open.jpg" },
